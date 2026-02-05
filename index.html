@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Code Viewer Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            background: #ffffff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 1100px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .buttons {
+            width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .code-box {
+            flex: 1;
+            background-color: #1e1e1e;
+            color: #00ffcc;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-y: auto;
+            min-height: 420px;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Simple Code Display Website</h1>
+
+<div class="wrapper">
+    <div class="container">
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button onclick="showCode(1)">Button 1</button>
+            <button onclick="showCode(2)">Button 2</button>
+            <button onclick="showCode(3)">Button 3</button>
+            <button onclick="showCode(4)">Button 4</button>
+            <button onclick="showCode(5)">Button 5</button>
+            <button onclick="showCode(6)">Button 6</button>
+            <button onclick="showCode(7)">Button 7</button>
+            <button onclick="showCode(8)">Button 8</button>
+            <button onclick="showCode(9)">Button 9</button>
+            <button onclick="showCode(10)">Button 10</button>
+        </div>
+
+        <!-- Code Display -->
+        <div class="code-box">
+            <pre id="codeDisplay">Click any button to display code here...</pre>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const codes = {
+    1: `
+import math
+import time
+from datetime import datetime
+
+def hello_name():
+    name = input("Enter your name: ")
+    print("Hello " + name)
+
+def arithmetic_operations():
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+
+    print("Sum:", a + b)
+    print("Difference:", a - b)
+    print("Product:", a * b)
+    print("Division:", a / b)
+
+def word_char_count():
+    text = input("Enter a string: ")
+    words = text.split()
+    print("Word count:", len(words))
+    print("Character count:", len(text), "\n")
+
+def area_of_shape():
+    shape = input("Enter shape (rectangle/triangle/circle): ").lower()
+
+    if shape == "rectangle":
+        l = float(input("Enter length: "))
+        b = float(input("Enter breadth: "))
+        area = l * b
+    elif shape == "triangle":
+        b = float(input("Enter base: "))
+        h = float(input("Enter height: "))
+        area = 0.5 * b * h
+    elif shape == "circle":
+        r = float(input("Enter radius: "))
+        area = math.pi * r ** 2
+    else:
+        print("Invalid shape!\n")
+        return
+
+    print(f"Area of {shape} = {area}\n")
+
+def print_name_n_times():
+    name = input("Enter name: ")
+    n = int(input("Enter how many times to print: "))
+
+    print("\nUsing for loop:")
+    for i in range(n):
+        print(name)
+
+def divide_by_zero_demo():
+    try:
+        a = int(input("Enter numerator: "))
+        b = int(input("Enter denominator: "))
+        print("Result:", a / b)
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero!\n")
+
+def print_current_time():
+    for i in range(10):
+      seconds = time.time() 
+      local_time = time.ctime(seconds)
+    print("Local time:", local_time)
+    time.sleep(10)
+
+def file_word_count():
+    with open('p1.py', 'r') as file1:
+     for i, line in enumerate(file1, start=1):
+        count = len(line.split())
+        print("Line", i, "No of Words", count)
+        
+# ---------- MAIN MENU ----------
+while True:
+    print("===== Raspberry Pi Python Programs =====")
+    print("1. Hello with Name")
+    print("2. Arithmetic Operations")
+    print("3. Word and Character Count")
+    print("4. Area of Shape")
+    print("5. Print Name n Times (for & while)")
+    print("6. Handle Divide by Zero")
+    print("7. Print Current Time (10 times / 10 sec)")
+    print("8. File Word Count (line by line)")
+    print("9. Exit")
+    choice = input("Enter your choice (1-9): ")
+
+    print()  # Blank line for readability
+
+    if choice == '1':
+        hello_name()
+    elif choice == '2':
+        arithmetic_operations()
+    elif choice == '3':
+        word_char_count()
+    elif choice == '4':
+        area_of_shape()
+    elif choice == '5':
+        print_name_n_times()
+    elif choice == '6':
+        divide_by_zero_demo()
+    elif choice == '7':
+        print_current_time()
+    elif choice == '8':
+        file_word_count()
+    elif choice == '9':
+        print("Exiting... Goodbye!")
+        break
+    else:
+        print("Invalid choice! Please try again.\n")
+
+
+# ---------- MAIN MENU ----------
+while True:
+    print("===== Raspberry Pi Python Programs =====")
+    print("1. Hello with Name")
+    print("2. Arithmetic Operations")
+    print("3. Word and Character Count")
+    print("4. Area of Shape")
+    print("5. Print Name n Times (for & while)")
+    print("6. Handle Divide by Zero")
+    print("7. Print Current Time (10 times / 10 sec)")
+    print("8. File Word Count (line by line)")
+    print("9. Exit")
+    choice = input("Enter your choice (1-9): ")
+
+    print()  # Blank line for readability
+
+    if choice == '1':
+        hello_name()
+    elif choice == '2':
+        arithmetic_operations()
+    elif choice == '3':
+        word_char_count()
+    elif choice == '4':
+        area_of_shape()
+    elif choice == '5':
+        print_name_n_times()
+    elif choice == '6':
+        divide_by_zero_demo()
+    elif choice == '7':
+        print_current_time()
+    elif choice == '8':
+        file_word_count()
+    elif choice == '9':
+        print("Exiting... Goodbye!")
+        break
+    else:
+        print("Invalid choice! Please try again.\n")`,
+
+    2: `import time
+import RPi.GPIO as gpio
+
+gpio.setwarnings(False)
+gpio.setmode(gpio.BOARD)
+
+led1 = 15
+led2 = 13
+switch1 = 37
+switch2 = 35
+
+gpio.setup(led1, gpio.OUT, initial=0)
+gpio.setup(led2, gpio.OUT, initial=0)
+gpio.setup(switch1, gpio.IN)
+gpio.setup(switch2, gpio.IN)
+
+def glow_led(event):
+    if event == switch1:
+        gpio.output(led1, True)
+        time.sleep(3)
+        gpio.output(led1, False)
+    elif event == switch2:
+        gpio.output(led2, True)
+        time.sleep(3)
+        gpio.output(led2, False)
+
+gpio.add_event_detect(switch1, gpio.RISING, callback=glow_led, bouncetime=1)
+gpio.add_event_detect(switch2, gpio.RISING, callback=glow_led, bouncetime=1)
+
+try:
+    while True:
+        time.sleep(1)
+except KeyboardInterrupt:
+    gpio.cleanup()`,
+
+    3: `import time
+import RPi.GPIO as gpio
+
+gpio.setwarnings(False)
+gpio.setmode(gpio.BOARD) 
+
+led1 =  15     #P15     # pin is connected to LED and it should be OUT
+gpio.setup(led1,gpio.OUT,initial=0)
+
+file1 = open('ledintervals.txt', 'r')
+Lines = file1.readlines()
+
+ON_TIME = int(Lines[0].split("=")[1])
+OFF_TIME = int(Lines[1].split("=")[1])
+
+try:
+    while(True):
+        gpio.output(led1,True)
+        time.sleep(ON_TIME)
+        gpio.output(led1,False)
+        time.sleep(OFF_TIME)
+except KeyboardInterrupt:
+    #cleanup GPIO settings before exiting
+    gpio.cleanup()`,
+
+    4: `
+import time
+import RPi.GPIO as gpio
+
+gpio.setwarnings(False)
+gpio.setmode(gpio.BOARD) 
+
+relay1 = 38    #P38
+gpio.setup(relay1,gpio.OUT,initial=0)  
+
+try:
+	gpio.output(relay1, True)
+	print("Relay is Switched On. Please Press ctrl+c to exit")
+	time.sleep(15)
+	print("Relay is Switched Off.")
+	gpio.output(relay1, False)
+except KeyboardInterrupt:
+	gpio.cleanup()
+	print("Program Exited")`,
+
+    5: `from picamera import PiCamera
+from time import sleep
+import datetime
+
+camera = PiCamera()
+
+
+camera.start_preview()
+
+current_date = datetime.datetime.now().strftime('%d-%m-%Y %H:%M:%S')
+
+sleep(3)
+
+camera.capture('/home/pi/Desktop/MCASyllabus/images/'+current_date+'.jpg')
+
+camera.stop_preview()
+
+print("Image captured")`,
+
+    6: `import os
+import datetime
+import sys
+import time
+import subprocess
+
+
+#read Absolute path
+current_dir = os.path.dirname(__file__)
+print(current_dir)
+
+current_date = datetime.datetime.now().strftime('%d-%m-%Y\ %H:%M:%S')
+
+image_path = os.path.join('/home/pi/Desktop/MCASyllabus/images', current_date+'.jpg')
+print(image_path)
+
+os.system('fswebcam -r 640x480 --no-banner '+image_path)
+print("Image captured")
+time.sleep(2)`,
+
+    7: `import RPi.GPIO as GPIO 
+import time
+import datetime
+
+led = 13 #P15
+
+GPIO.setmode(GPIO.BOARD)
+
+GPIO.setwarnings(False)
+
+GPIO.setup(led, GPIO.OUT,initial=0) #Initialising GPIO pins as output
+GPIO.setup(led,GPIO.OUT)
+
+from flask import Flask, render_template #Importing Flask
+
+app = Flask(__name__)
+
+@app.route('/') #Simple Hello World Route
+def hello_world():
+    return render_template('web.html')
+    
+
+@app.route('/redledon') #Route for Turning RedLed On
+def redledon():
+    
+    GPIO.output(13, GPIO.LOW) #Turning Pin 31 --> Red Led HIGH
+    now = datetime.datetime.now()
+    timeString = now.strftime("%Y-%m-%d %H:%M")
+    templateData = {
+      'status' : 'ON',
+      'time': timeString
+      }
+    return render_template('web.html', **templateData)
+
+@app.route('/redledoff') #Route for Turning RedLed Off
+def redledoff():
+    GPIO.output(13, GPIO.HIGH)  #Turning Pin 31 --> Red Led LOW
+    now = datetime.datetime.now()
+    timeString = now.strftime("%Y-%m-%d %H:%M")
+    templateData = {
+      'status' : 'OFF',
+      'time': timeString
+      }
+    return render_template('web.html', **templateData)
+
+if __name__ == "__main__":
+    app.run(debug = True, port = 4000, host='192.168.0.71')`,
+
+    8: `import RPi.GPIO as gpio
+import picamera
+import time
+
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.mime.base import MIMEBase
+from email import encoders
+from email.mime.image import MIMEImage
+ 
+fromaddr = "alsdatasave@gmail.com"    # change the email address accordingly
+toaddr = "alsdatasave@gmail.com"
+ 
+mail = MIMEMultipart()
+ 
+mail['From'] = fromaddr
+mail['To'] = toaddr
+mail['Subject'] = "Attachment"
+body = "Please find the attachment"
+
+led=15
+pir=12
+HIGH=1
+LOW=0
+gpio.setwarnings(False)
+gpio.setmode(gpio.BOARD)
+gpio.setup(led, gpio.OUT)            # initialize GPIO Pin as outputs
+gpio.setup(pir, gpio.IN)            # initialize GPIO Pin as input
+data=""
+
+def sendMail(data):
+    mail.attach(MIMEText(body, 'plain'))
+    print(data)
+    dat='%s.jpg'%data
+    print(data)
+    attachment = open(dat, 'rb')
+    image=MIMEImage(attachment.read())
+    attachment.close()
+    mail.attach(image)
+    server = smtplib.SMTP('smtp.gmail.com', 587)
+    server.starttls()
+    server.login(fromaddr, "alsdatasave2017")
+    text = mail.as_string()
+    server.sendmail(fromaddr, toaddr, text)
+    server.quit()
+
+def capture_image():
+    data= time.strftime("Image was captured on %H:%M:%S|%d_%b_%Y")
+    camera.start_preview()
+    time.sleep(5)
+    print(data)
+    camera.capture('%s.jpg'%data)
+    camera.stop_preview()
+    time.sleep(1)
+    sendMail(data)
+
+gpio.output(led , 0)
+camera = picamera.PiCamera()
+camera.rotation=180
+camera.awb_mode= 'auto'
+camera.brightness=55
+while 1:
+    if gpio.input(pir)==1:
+        gpio.output(led, HIGH)
+        capture_image()
+        while(gpio.input(pir)==1):
+            time.sleep(1)
+        
+    else:
+        gpio.output(led, LOW)
+        time.sleep(0.01)`,
+
+    9: `import time
+import RPi.GPIO as gpio
+from flask import Flask, render_template   #Importing Flask
+import datetime
+
+app = Flask(__name__)
+
+gpio.setwarnings(False)
+gpio.setmode(gpio.BOARD) 
+
+led1 = 13     # pin is connected to LED and it should be OUT
+switch1 = 35  # pin is connected to SWITC and it should be IN
+
+gpio.setup(led1,gpio.OUT,initial=1)
+gpio.setup(switch1,gpio.IN)
+
+light_status = "OFF"
+
+def glow_led(event):
+    print("Entered Here")
+    global light_status
+    if event == switch1 and light_status == "OFF":
+        gpio.output(led1, False)
+        light_status = "ON"
+            
+    elif event == switch1 and light_status == "ON":
+        gpio.output(led1, True)
+        light_status = "OFF"
+
+
+
+@app.route('/') #Route for Turning RedLed On
+def ledstatus():
+    now = datetime.datetime.now()
+    timeString = now.strftime("%H:%M %d-%m-%Y")
+    templateData = {
+      'status' : light_status,
+      'time': timeString
+      }
+    return render_template('lightstatus.html', **templateData)
+
+gpio.add_event_detect(switch1, gpio.RISING , callback = glow_led, bouncetime = 100)
+app.run(debug = True, port = 4000, host='169.254.185.235')`,
+
+    10: `import socket
+import Adafruit_MCP3008
+import Adafruit_GPIO.SPI as SPI
+import time
+
+HOST = '169.254.185.235'  # Standard loopback interface address (localhost)
+PORT = 4000        # Port to listen on (non-privileged ports are > 1023)
+
+
+SPI_DEVICE = 0
+SPI_PORT = 0
+
+mcp = Adafruit_MCP3008.MCP3008(spi=SPI.SpiDev(SPI_PORT, SPI_DEVICE))
+
+try:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind((HOST, PORT))
+        s.listen()
+        conn, addr = s.accept()
+        with conn:
+            print('Connected by', addr)
+            while True:
+                value = mcp.read_adc(0)
+                print("Gas Value ", value , "units")
+                if(value >300):
+                    data = "Alert".encode('utf-8')
+                    conn.sendall(data)
+                time.sleep(3)
+except KeyboardInterrupt:
+    s.close()
+    GPIO.cleanup()
+
+
+
+    import socket
+import RPi.GPIO as GPIO
+import time
+
+Buzzer = 36
+
+HOST = '169.254.185.235'  # The server's hostname or IP address
+PORT = 4000        # The port used by the server
+
+GPIO.setmode(GPIO.BOARD)
+GPIO.setup(36, GPIO.OUT)
+GPIO.setwarnings(False)
+
+try:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.connect((HOST,PORT))
+        
+        while True:
+            data = s.recv(1024).decode('utf-8')
+            print(data)
+            if(str(data) == 'Alert'):
+                print("ALert! Gas Leakage detected")
+                GPIO.output(36, True)
+                time.sleep(3)
+                GPIO.output(36, False)
+                time.sleep(3)
+except KeyboardInterrupt:
+    s.close()
+    GPIO.cleanup()
+try {
+    console.log("No error");
+} catch (e) {
+    console.log(e);
+}`
+};
+
+function showCode(num) {
+    document.getElementById("codeDisplay").textContent = codes[num];
+}
+</script>
+
+</body>
+</html>
